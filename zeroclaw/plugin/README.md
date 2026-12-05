@@ -2,13 +2,15 @@
 
 [Iris Chat](https://irischat.org) brings Signal-like messaging over Nostr Double Ratchet to ZeroClaw, without phone numbers or signup.
 
+[Download Iris Chat](https://irischat.org/) on your phone or computer. Open the app, copy your public user ID, and create an invite link. Enter both during setup on the computer running ZeroClaw.
+
 ```sh
 zeroclaw plugin install iris-chat
 ```
 
 The registry command becomes available after this plugin is accepted and published. Until then, use the local component package from [iris-chat-channels releases](https://github.com/irislib/iris-chat-channels/releases).
 
-This component also needs the separately installed Iris CLI and Python loopback bridge. Follow the short [setup guide](https://github.com/irislib/iris-chat-channels/tree/main/zeroclaw). The bridge owns the ratchet state; the component never reads keys or runs commands.
+Install the Python bridge on the ZeroClaw computer. Its setup reuses an existing Iris CLI or offers to install it on Apple Silicon Macs, Intel Macs and x86_64 Linux. Follow the [bridge setup guide](https://github.com/irislib/iris-chat-channels/tree/main/zeroclaw). The bridge owns the ratchet state; the component never reads keys or runs commands.
 
 Operator configuration selects one approved contact, grants `127.0.0.1` in both `egress_hosts` and `egress_allow_private`, admits the same contact in a ZeroClaw peer group, and assigns the channel to an existing agent. No contacts or tool permissions are opened automatically. Keep the bridge and ZeroClaw in one trusted network namespace; never publish port 8765. The host's loopback grant covers all ports on that host.
 

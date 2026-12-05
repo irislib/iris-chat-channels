@@ -8,6 +8,8 @@ messaging over local networks and Bluetooth.
 This native channel connects one approved Iris contact to your existing Hermes
 model and tools. Text replies, seen receipts and typing are supported.
 
+[Download Iris Chat](https://irischat.org/) on your phone or computer. Open the app, copy your public user ID, and create an invite link. Enter both during setup on the computer running Hermes.
+
 ```sh
 hermes plugins install irislib/iris-chat-channels/hermes --ref 2ffec8432bc17448b56622c1cf005d851f3c53ef --enable
 hermes gateway setup
@@ -15,11 +17,13 @@ hermes gateway setup
 
 Choose Iris Chat, then run `hermes gateway run` or restart your gateway.
 
-Requires Hermes 0.22.5+, Python 3.9+, and macOS/Linux. Setup reuses Iris or
+Requires Hermes 0.22.5+, Python 3.9+, and macOS/Linux. Setup reuses the Iris CLI or
 offers to install the tested CLI release for you, with no PATH changes or
 administrator access. Automatic installation supports Apple Silicon/Intel Macs
 and x86_64 Linux; other systems need a compatible Iris CLI. Setup creates a separate local agent identity; it never needs your
 personal secret key. Keep the private Iris state directory across updates.
+
+If you install v0.1.1 from the [Hermes Marketplace](https://hermes-agent.nousresearch.com/marketplace/iris-chat-channel), install the [Iris CLI](https://irischat.org/#command-line-interface) first.
 
 ## Permissions and data
 

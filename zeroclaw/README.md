@@ -2,6 +2,8 @@
 
 Connect ZeroClaw to [Iris Chat](https://irischat.org): Signal-like messaging over Nostr Double Ratchet, without phone numbers or signup.
 
+[Download Iris Chat](https://irischat.org/) on your phone or computer. Open the app, copy your public user ID, and create an invite link. Enter both during setup on the computer running ZeroClaw.
+
 Download [`iris-zeroclaw-0.2.0.zip`](https://github.com/irislib/iris-chat-channels/releases/download/v0.2.0/iris-zeroclaw-0.2.0.zip) and [`iris-zeroclaw-bridge-0.2.1.tgz`](https://github.com/irislib/iris-chat-channels/releases/download/v0.2.1/iris-zeroclaw-bridge-0.2.1.tgz), verify [`SHA256SUMS`](https://github.com/irislib/iris-chat-channels/releases/download/v0.2.0/SHA256SUMS), for the component and [bridge checksums](https://github.com/irislib/iris-chat-channels/releases/download/v0.2.1/SHA256SUMS), then extract each into its own directory. The component stays at 0.2.0; the bridge setup is updated to 0.2.1. From the bridge directory:
 
 ```sh
@@ -16,7 +18,7 @@ python3 zeroclaw/bridge.py --state "$HOME/.local/share/iris-channels/zeroclaw"
 zeroclaw daemon
 ```
 
-Requires a ZeroClaw 0.8.7 build with WASM plugins, Python 3.9+, macOS/Linux (or WSL). Setup reuses Iris or offers to install the tested CLI release for you, with no administrator access or PATH changes. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Setup asks for your public Iris ID and an invite from your app. Keep Iris online for first contact; never enter your personal secret key.
+Requires a ZeroClaw 0.8.7 build with WASM plugins, Python 3.9+, macOS/Linux (or WSL). Setup reuses the Iris CLI or offers to install the tested CLI release for you, with no administrator access or PATH changes. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Keep Iris online for first contact; never enter your personal secret key.
 
 The WASM component grants no general filesystem access. Its `config_read` and `http_client` permissions reach only the separately granted loopback host. The Python bridge runs Iris and owns the paired identity, history, and delivery journal. Loopback access covers every port on that host under ZeroClaw's policy, so use a dedicated network namespace/container if you need stronger separation. Never publish port 8765 or share it with untrusted processes.
 

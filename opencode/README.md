@@ -2,6 +2,8 @@
 
 Control a dedicated OpenCode session from [Iris Chat](https://irischat.org): Signal-like messaging over Nostr Double Ratchet, without phone numbers or signup.
 
+[Download Iris Chat](https://irischat.org/) on your phone or computer. Open the app, copy your public user ID, and create an invite link. Enter both during setup on the computer running OpenCode.
+
 ```sh
 npm install --prefix "$HOME/.config/opencode" @irislib/opencode-iris-chat@0.2.2
 "$HOME/.config/opencode/node_modules/.bin/iris-opencode-setup" /path/to/project
@@ -9,7 +11,7 @@ npm install --prefix "$HOME/.config/opencode" @irislib/opencode-iris-chat@0.2.2
 
 Copy the plugin JSON printed by setup into that project's `opencode.json`, then start OpenCode there. Review the [release checksums](https://github.com/irislib/iris-chat-channels/releases/tag/v0.2.2) before installation. The same package is available as a [release archive](https://github.com/irislib/iris-chat-channels/releases/download/v0.2.2/iris-opencode-0.2.2.tgz).
 
-Requires OpenCode 1.19.5, Node 22+, Python 3.9+, macOS/Linux (or WSL). Setup reuses Iris or offers to install the tested CLI release for you, with no administrator access or PATH changes. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Setup asks for your public Iris ID and an invite from your app. No personal secret key is needed. Keep Iris online for first contact.
+Requires OpenCode 1.19.5, Node 22+, Python 3.9+, macOS/Linux (or WSL). Setup reuses the Iris CLI or offers to install the tested CLI release for you, with no administrator access or PATH changes. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). No personal secret key is needed. Keep Iris online for first contact.
 
 Only the paired project and contact can start tasks. OpenCode retains its model and tool permissions. Use Reply on the permission message and type `allow once` or `deny`. `/stop` cancels the current Iris task. Other OpenCode sessions are not forwarded.
 

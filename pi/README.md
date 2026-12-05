@@ -2,6 +2,8 @@
 
 Use [Iris Chat](https://irischat.org) as a private interface to Pi: Signal-like messaging over Nostr Double Ratchet, without phone numbers or signup.
 
+[Download Iris Chat](https://irischat.org/) on your phone or computer. Open the app, copy your public user ID, and create an invite link. Enter both during setup on the computer running Pi.
+
 ```sh
 pi install npm:@irislib/pi-iris-chat@0.2.1
 npx --package @irislib/pi-iris-chat@0.2.1 iris-pi-setup
@@ -10,7 +12,7 @@ IRIS_PI_STATE_DIR="$HOME/.local/share/iris-channels/pi" pi
 
 Review the [release checksums](https://github.com/irislib/iris-chat-channels/releases/tag/v0.2.1) before installation. The package is published as [@irislib/pi-iris-chat](https://www.npmjs.com/package/@irislib/pi-iris-chat), with the `pi-package` discovery keyword. Release archives are also available.
 
-Requires Pi 1.4.0, Node 22+, Python 3.9+, macOS/Linux (or WSL). Setup reuses Iris or offers to install the tested CLI release for you, with no administrator access or PATH changes. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Setup asks for your public Iris ID and an invite from your app. Keep Iris online for first contact; never enter your personal secret key.
+Requires Pi 1.4.0, Node 22+, Python 3.9+, macOS/Linux (or WSL). Setup reuses the Iris CLI or offers to install the tested CLI release for you, with no administrator access or PATH changes. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Keep Iris online for first contact; never enter your personal secret key.
 
 Only the explicitly selected Pi process connects. Run `/iris` in Pi to check its status. Use a dedicated Pi session for remote work; keep it running in your terminal or tmux. Incoming messages wait for an existing terminal turn to finish. `/stop` in Iris cancels the active Iris task.
 

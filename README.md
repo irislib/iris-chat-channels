@@ -4,6 +4,8 @@
 
 ## Install
 
+[Download Iris Chat](https://irischat.org/) on your phone or computer. Open the app, copy your public user ID, and create an invite link. Enter both during setup on the computer running your agent. Keep the app open for first contact.
+
 ### OpenClaw
 
 ```sh
@@ -33,9 +35,9 @@ Choose Iris Chat, then run `hermes gateway run` or restart your gateway.
 | nanobot | [Native channel package](https://github.com/irislib/iris-chat-channels/blob/main/nanobot/README.md) | Release wheel | 0.4.0 |
 | ZeroClaw | [WASM channel and bridge](https://github.com/irislib/iris-chat-channels/blob/main/zeroclaw/README.md) | Release archives | 0.8.7 |
 
-Requires macOS/Linux (including WSL) and Python. Setup reuses your Iris CLI or offers to install the tested release (2026.10.30) for you. No administrator access or PATH changes are needed. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Follow each guide for host-specific requirements.
+The agent computer needs macOS/Linux (including WSL) and Python. Each setup listed here reuses an existing Iris CLI or asks to download and install the tested release (2026.10.30). No administrator access or PATH changes are needed. Automatic installation supports Apple Silicon/Intel Macs and x86_64 Linux; other systems need a compatible [Iris CLI](https://irischat.org/#command-line-interface). Follow each guide for host-specific requirements.
 
-Setup asks for your public Iris ID (`npub…`) and an invite link from your app. It creates a separate agent identity; never enter your personal secret key. Keep Iris online for first contact, then send tasks in the resulting chat.
+Setup creates a separate agent identity. Keep your personal secret key private. Once paired, send tasks from the app.
 
 ## Behavior and privacy
 
