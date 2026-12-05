@@ -6,6 +6,7 @@ recipient operation is exposed by the wire protocol. Python standard library onl
 import argparse
 import asyncio
 import contextlib
+import errno
 import fcntl
 import hashlib
 import getpass
@@ -259,6 +260,17 @@ class Transport:
             await process.wait()
             raise
         if process.returncode:
+            if args == ('service', 'status') and process.returncode == 1:
+                # The CLI reports a missing or stale local socket as a JSON error.
+                with contextlib.suppress(ValueError):
+                    failure = json.loads(out)
+                    if isinstance(failure, dict) and failure.get('status') == 'error':
+                        reason = str(failure.get('error', ''))
+                        if reason == 'Iris service is not running for this profile' or (
+                            reason.startswith('Cannot connect to Iris service: ')
+                            and reason.endswith((f'(os error {errno.ENOENT})', f'(os error {errno.ECONNREFUSED})'))
+                        ):
+                            return {'running': False}
             raise RuntimeError('Iris command failed; check the private transport log and connectivity.')
         result = json.loads(out)
         if result.get('status') == 'error' or result.get('ok') is False:

@@ -74,7 +74,12 @@ class HermesNative(unittest.IsolatedAsyncioTestCase):
 
     async def test_two_host_requests_resolve_only_the_quoted_one(self):
         from tools.approval import list_gateway_approvals
-        from tools.approval_gateway_wait import _await_gateway_decision
+        try:
+            from approval.gateway_wait import _await_gateway_decision
+        except ModuleNotFoundError as error:
+            if error.name not in ('approval', 'approval.gateway_wait'):
+                raise
+            from tools.approval_gateway_wait import _await_gateway_decision
 
         self.adapter.owner = OWNER
         loop = asyncio.get_running_loop()

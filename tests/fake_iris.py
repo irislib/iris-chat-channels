@@ -43,7 +43,10 @@ elif args == ['service','status']:
         os.kill(int((state/'fixture-service.pid').read_text()),0)
         running = True
     except (OSError,ValueError): pass
-    result({'running':running,'account_loaded':True,'network_ready':running})
+    if not running:
+        print(json.dumps({'status':'error','error':'Cannot connect to Iris service: No such file or directory (os error 2)'}))
+        raise SystemExit(1)
+    result({'running':True,'account_loaded':True,'network_ready':True})
 elif args[:2] == ['invite','accept']:
     assert args[2]=='fixture-invite'
     result({'current_chat':{'kind':'direct','chat_id':owner}})
