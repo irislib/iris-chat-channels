@@ -18,7 +18,7 @@ openclaw iris setup
 ### Hermes
 
 ```sh
-hermes plugins install irislib/iris-chat-channels/hermes --ref 7a575609ec0d63ab279ec3a1f4855dc889e8cd68 --enable
+hermes plugins install irislib/iris-chat-channels/hermes --ref c9bc2e70f48a97f5a910a6f22ac2d318bcadc827 --enable
 hermes gateway setup
 ```
 
